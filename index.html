@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pro Cricket App Level 2</title>
+<style>
+
+body{
+  font-family: Arial;
+  text-align:center;
+  background:#0f172a;
+  color:white;
+}
+
+h1{
+  margin-top:20px;
+}
+
+#display{
+  font-size:40px;
+  margin:10px;
+}
+
+button{
+  padding:10px 20px;
+  margin:5px;
+  font-size:18px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.run{background:#22c55e;color:white;}
+.wicket{background:#ef4444;color:white;}
+.ball{background:#3b82f6;color:white;}
+.reset{background:#f59e0b;color:white;}
+
+.info{
+  font-size:20px;
+  margin:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🏏 Pro Cricket App Level 2</h1>
+
+<div id="display">0 / 0</div>
+
+<div class="info" id="overs">Overs: 0.0</div>
+<div class="info" id="runrate">Run Rate: 0.00</div>
+
+<br>
+
+<button class="run gameBtn" onclick="addRun(1)">+1</button>
+<button class="run gameBtn" onclick="addRun(4)">+4</button>
+<button class="run gameBtn" onclick="addRun(6)">+6</button>
+
+<button class="wicket gameBtn" onclick="addWicket()">Wicket</button>
+
+<button class="ball gameBtn" onclick="addBall()">Ball</button>
+
+<button class="reset" onclick="resetGame()">Reset</button>
+
+<hr>
+
+<div class="info">Target: <span id="target">120</span></div>
+<div class="info">Runs Needed: <span id="runsNeeded">120</span></div>
+<div class="info">Balls Left: <span id="ballsLeft">120</span></div>
+<div class="info">Req RR: <span id="reqrr">0.00</span></div>
+
+<script>
+
+let score = 0;
+let wickets = 0;
+let balls = 0;
+
+let target = 120;
+let maxBalls = 120;
+
+function updateDisplay(){
+
+let overs = Math.floor(balls/6);
+let remainingBalls = balls%6;
+
+document.getElementById("display").innerHTML =
+score + " / " + wickets;
+
+document.getElementById("overs").innerHTML =
+"Overs: " + overs + "." + remainingBalls;
+
+let totalOvers = balls/6;
+let runRate = totalOvers>0 ? (score/totalOvers).toFixed(2) : "0.00";
+
+document.getElementById("runrate").innerHTML =
+"Run Rate: " + runRate;
+
+let runsNeeded = target - score;
+let ballsLeft = maxBalls - balls;
+
+document.getElementById("runsNeeded").innerHTML = runsNeeded;
+document.getElementById("ballsLeft").innerHTML = ballsLeft;
+
+let reqrr = ballsLeft>0 ? ((runsNeeded)/(ballsLeft/6)).toFixed(2) : "0.00";
+
+document.getElementById("reqrr").innerHTML = reqrr;
+
+}
+
+function addRun(r){
+score += r;
+updateDisplay();
+}
+
+function addBall(){
+balls++;
+
+if(balls >= maxBalls){
+alert("Match Over");
+disableButtons();
+}
+
+updateDisplay();
+}
+
+function addWicket(){
+
+wickets++;
+
+if(wickets >= 10){
+alert("All Out!");
+disableButtons();
+}
+
+updateDisplay();
+}
+
+function disableButtons(){
+
+document.querySelectorAll(".gameBtn").forEach(function(btn){
+btn.disabled = true;
+});
+
+}
+
+function resetGame(){
+
+score = 0;
+wickets = 0;
+balls = 0;
+
+document.querySelectorAll(".gameBtn").forEach(function(btn){
+btn.disabled = false;
+});
+
+updateDisplay();
+
+}
+
+updateDisplay();
+
+</script>
+
+</body>
+  </html>
